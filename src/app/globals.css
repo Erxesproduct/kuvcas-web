@@ -459,10 +459,44 @@ img {
   border-color: var(--chrome-line-strong);
 }
 
+/* Editorial Desktop-Grand Hero */
+.kuvcas-hero {
+  position: relative;
+  min-height: clamp(700px, 90vh, 920px);
+  background: #080808;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--chrome-line-strong);
+}
+
+.kuvcas-hero-img {
+  object-fit: cover;
+  object-position: 68% 18%;
+}
+
+@media (max-width: 1024px) {
+  .kuvcas-hero {
+    min-height: clamp(560px, 74vh, 680px);
+  }
+  .kuvcas-hero-img {
+    object-position: 64% 22%;
+  }
+}
+
+@media (max-width: 640px) {
+  .kuvcas-hero {
+    min-height: 520px;
+  }
+  .kuvcas-hero-img {
+    object-position: 62% 20%;
+  }
+}
+
 .product-card-media {
   position: relative;
   aspect-ratio: 3 / 4;
-  background: #101012;
+  background: linear-gradient(135deg, #131316 0%, #1B1B20 50%, #131316 100%);
   overflow: hidden;
   border-bottom: 1px solid var(--chrome-line);
 }

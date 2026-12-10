@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
@@ -54,11 +55,14 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div style={{ aspectRatio: "4 / 5", overflow: "hidden", border: "1px solid var(--chrome-line-strong)" }}>
-          <img
+        <div style={{ position: "relative", aspectRatio: "4 / 5", overflow: "hidden", border: "1px solid var(--chrome-line-strong)" }}>
+          <Image
             src="/images/editorial-dark.jpg"
             alt="KUVCAS Editorial"
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            fill
+            sizes="(max-width: 860px) 100vw, 45vw"
+            quality={80}
+            style={{ objectFit: "cover" }}
           />
         </div>
       </div>
@@ -80,12 +84,14 @@ export default function AboutPage() {
               }}
             >
               {br.image && (
-                <div style={{ aspectRatio: "16 / 10", overflow: "hidden", background: "#0F0F11" }}>
-                  <img
+                <div style={{ position: "relative", aspectRatio: "16 / 10", overflow: "hidden", background: "#0F0F11" }}>
+                  <Image
                     src={br.image}
                     alt={br.name}
-                    referrerPolicy="no-referrer"
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 45vw"
+                    quality={78}
+                    style={{ objectFit: "cover" }}
                   />
                 </div>
               )}

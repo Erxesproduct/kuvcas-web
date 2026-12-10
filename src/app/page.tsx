@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import {
@@ -21,8 +22,8 @@ export default function HomePage() {
     {
       slug: "womens" as const,
       index: "08",
-      label: "WOMEN'S",
-      mnLabel: "Эмэгтэй коллекц",
+      label: "ЭМЭГТЭЙ КОЛЛЕКЦ",
+      mnLabel: "Women's Collection",
       phrase: "REFINED DARK STREET SILHOUETTES.",
       editorialImage: "/images/hero-campaign.jpg",
       subcategories: [],
@@ -35,37 +36,23 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* HERO — THE DARK CAMPAIGN (User's Dark Chrome & Crimson Hooded Streetwear Visual) */}
-      <section
-        style={{
-          position: "relative",
-          minHeight: "min(620px, 78vh)",
-          background: "#080808",
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          borderBottom: "1px solid var(--chrome-line-strong)",
-        }}
-      >
-        <img
+      {/* HERO — GRAND DESKTOP CINEMATIC DARK CAMPAIGN */}
+      <section className="kuvcas-hero">
+        <Image
           src="/images/hero-kuvcas.jpg"
           alt="KUVCAS Dark Silver Streetwear Campaign"
-          fetchPriority="high"
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "64% 22%",
-          }}
+          fill
+          priority
+          quality={85}
+          sizes="100vw"
+          className="kuvcas-hero-img"
         />
         <div
           style={{
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(92deg, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.68) 44%, rgba(8,8,8,0.18) 100%), linear-gradient(180deg, rgba(8,8,8,0.22) 0%, rgba(8,8,8,0.72) 100%)",
+              "linear-gradient(92deg, rgba(8,8,8,0.88) 0%, rgba(8,8,8,0.52) 42%, rgba(8,8,8,0.10) 100%), linear-gradient(180deg, rgba(8,8,8,0.16) 0%, rgba(8,8,8,0.68) 100%)",
           }}
         />
 
@@ -74,12 +61,12 @@ export default function HomePage() {
           style={{
             position: "relative",
             zIndex: 2,
-            paddingTop: 56,
-            paddingBottom: 56,
+            paddingTop: 64,
+            paddingBottom: 64,
           }}
         >
           <div style={{ maxWidth: 620 }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
               <span style={{ width: 26, height: 1, background: "var(--crimson-bright)" }} />
               <span className="eyebrow">KUVCAS / NEW VISUAL ERA</span>
             </div>
@@ -87,7 +74,7 @@ export default function HomePage() {
             <h1
               className="font-display silver-sheen"
               style={{
-                fontSize: "clamp(48px, 7.6vw, 94px)",
+                fontSize: "clamp(48px, 7.8vw, 98px)",
                 lineHeight: 0.94,
                 margin: 0,
                 letterSpacing: "0.025em",
@@ -100,9 +87,9 @@ export default function HomePage() {
 
             <p
               style={{
-                margin: "20px 0 30px",
+                margin: "22px 0 32px",
                 fontSize: "clamp(15px, 1.5vw, 18px)",
-                color: "rgba(241, 240, 237, 0.84)",
+                color: "rgba(241, 240, 237, 0.86)",
                 maxWidth: 460,
                 lineHeight: 1.6,
                 fontWeight: 400,
@@ -112,17 +99,17 @@ export default function HomePage() {
             </p>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-              <Link href="#new-drop" className="btn btn-primary" style={{ minHeight: 48 }}>
+              <Link href="#new-drop" className="btn btn-primary" style={{ minHeight: 50 }}>
                 EXPLORE THE DROP <ArrowRight size={15} />
               </Link>
-              <Link href="/products" className="btn btn-silver-outline" style={{ minHeight: 48 }}>
+              <Link href="/products" className="btn btn-silver-outline" style={{ minHeight: 50 }}>
                 SHOP ALL ({catalog.products.length})
               </Link>
             </div>
 
             <div
               style={{
-                marginTop: 34,
+                marginTop: 40,
                 paddingTop: 18,
                 borderTop: "1px solid var(--chrome-line)",
                 display: "flex",
@@ -172,7 +159,6 @@ export default function HomePage() {
         {/* Asymmetric Editorial Top Row */}
         {featuredLead && featuredSecondary && (
           <div className="editorial-drop-grid" style={{ marginBottom: 20 }}>
-            {/* Large Primary Feature Piece */}
             <Link
               href={`/products/${featuredLead.id}`}
               style={{
@@ -188,11 +174,13 @@ export default function HomePage() {
               }}
             >
               {featuredLead.thumbnail && (
-                <img
+                <Image
                   src={featuredLead.thumbnail}
                   alt={featuredLead.name}
-                  referrerPolicy="no-referrer"
-                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+                  fill
+                  sizes="(max-width: 960px) 50vw, 40vw"
+                  quality={78}
+                  style={{ objectFit: "cover" }}
                 />
               )}
               <div
@@ -213,7 +201,6 @@ export default function HomePage() {
               </div>
             </Link>
 
-            {/* Secondary Model Feature Piece */}
             <Link
               href={`/products/${featuredSecondary.id}`}
               style={{
@@ -229,11 +216,13 @@ export default function HomePage() {
               }}
             >
               {featuredSecondary.thumbnail && (
-                <img
+                <Image
                   src={featuredSecondary.thumbnail}
                   alt={featuredSecondary.name}
-                  referrerPolicy="no-referrer"
-                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+                  fill
+                  sizes="(max-width: 960px) 50vw, 33vw"
+                  quality={78}
+                  style={{ objectFit: "cover" }}
                 />
               )}
               <div
@@ -254,7 +243,6 @@ export default function HomePage() {
               </div>
             </Link>
 
-            {/* Typography Campaign Manifesto Panel */}
             <div
               style={{
                 background:
@@ -291,7 +279,6 @@ export default function HomePage() {
           </div>
         )}
 
-        {/* 4-Column Product Grid for remaining signature drop items */}
         <div className="product-grid">
           {dropGridRest.map((p) => (
             <ProductCard key={p.id} product={p} />
@@ -346,12 +333,13 @@ export default function HomePage() {
                   padding: 18,
                 }}
               >
-                <img
+                <Image
                   src={sampleImg}
                   alt={cat.label}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.78 }}
+                  fill
+                  sizes="(max-width: 1020px) 50vw, 25vw"
+                  quality={72}
+                  style={{ objectFit: "cover", opacity: 0.78 }}
                 />
                 <div
                   style={{
@@ -362,7 +350,7 @@ export default function HomePage() {
                 />
                 <div style={{ position: "relative", zIndex: 1 }}>
                   <span className="eyebrow">{cat.index} · {count} PIECES</span>
-                  <h3 className="font-display" style={{ fontSize: 26, margin: "4px 0 2px", color: "var(--text)" }}>
+                  <h3 className="font-display" style={{ fontSize: 24, margin: "4px 0 2px", color: "var(--text)" }}>
                     {cat.label}
                   </h3>
                   <div style={{ fontSize: 12, color: "var(--silver)" }}>{cat.mnLabel}</div>
@@ -373,7 +361,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 03 — COLLECTION CAMPAIGNS (Verified Signature Pieces) */}
+      {/* SECTION 03 — COLLECTION CAMPAIGNS */}
       {campaigns.length > 0 && (
         <section
           style={{
@@ -411,14 +399,15 @@ export default function HomePage() {
                     flexDirection: "column",
                   }}
                 >
-                  <div style={{ aspectRatio: "4 / 4.6", overflow: "hidden", background: "#0E0E10" }}>
+                  <div style={{ position: "relative", aspectRatio: "4 / 4.6", overflow: "hidden", background: "#0E0E10" }}>
                     {camp.product.thumbnail && (
-                      <img
+                      <Image
                         src={camp.product.thumbnail}
                         alt={camp.product.name}
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                        fill
+                        sizes="(max-width: 680px) 50vw, 22vw"
+                        quality={74}
+                        style={{ objectFit: "cover" }}
                       />
                     )}
                   </div>
@@ -444,7 +433,7 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* SECTION 04 — DARK SILVER OBJECTS & IN-STOCK ESSENTIALS */}
+      {/* SECTION 04 — DARK SILVER OBJECTS & HEADWEAR */}
       {silverAccessories.length > 0 && (
         <section className="container" style={{ paddingTop: 72 }}>
           <div
@@ -477,7 +466,7 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* SECTION 05 — READY TO SHIP IN STOCK */}
+      {/* SECTION 05 — READY TO WEAR */}
       {readyToShip.length > 0 && (
         <section className="container" style={{ paddingTop: 72 }}>
           <div
@@ -510,7 +499,7 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* SECTION 06 — INSIDE THE DARK (Editorial Lookbook + Official Social + Flagship Stores) */}
+      {/* SECTION 06 — INSIDE THE DARK */}
       <section className="container" style={{ paddingTop: 84 }}>
         <div
           className="split-2"
@@ -531,7 +520,6 @@ export default function HomePage() {
               хязгаарлагдмал цуглуулгыг албан ёсны сувгуудаар дагаарай.
             </p>
 
-            {/* Verified Physical Flagship Stores */}
             <div style={{ display: "grid", gap: 12, paddingTop: 8, borderTop: "1px solid var(--chrome-line)" }}>
               {catalog.branches.map((br) => (
                 <div key={br.id} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
@@ -566,20 +554,24 @@ export default function HomePage() {
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            <div style={{ aspectRatio: "3 / 4", overflow: "hidden", border: "1px solid var(--chrome-line)" }}>
-              <img
+            <div style={{ position: "relative", aspectRatio: "3 / 4", overflow: "hidden", border: "1px solid var(--chrome-line)" }}>
+              <Image
                 src="/images/editorial-dark.jpg"
                 alt="KUVCAS Editorial Lookbook"
-                loading="lazy"
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                fill
+                sizes="(max-width: 860px) 50vw, 24vw"
+                quality={75}
+                style={{ objectFit: "cover" }}
               />
             </div>
-            <div style={{ aspectRatio: "3 / 4", overflow: "hidden", border: "1px solid var(--chrome-line)" }}>
-              <img
+            <div style={{ position: "relative", aspectRatio: "3 / 4", overflow: "hidden", border: "1px solid var(--chrome-line)" }}>
+              <Image
                 src="/images/hero-campaign.jpg"
                 alt="KUVCAS Streetwear Campaign"
-                loading="lazy"
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                fill
+                sizes="(max-width: 860px) 50vw, 24vw"
+                quality={75}
+                style={{ objectFit: "cover" }}
               />
             </div>
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { formatMnt } from "@/lib/catalog";
@@ -76,6 +77,7 @@ export function CartDrawer() {
                 >
                   <div
                     style={{
+                      position: "relative",
                       width: 74,
                       height: 94,
                       background: "#121214",
@@ -84,11 +86,13 @@ export function CartDrawer() {
                     }}
                   >
                     {item.image && (
-                      <img
+                      <Image
                         src={item.image}
                         alt={item.name}
-                        referrerPolicy="no-referrer"
-                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                        fill
+                        sizes="74px"
+                        quality={70}
+                        style={{ objectFit: "cover" }}
                       />
                     )}
                   </div>

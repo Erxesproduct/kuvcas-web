@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
 import { formatMnt, getAllProducts, getEffectivePricing } from "@/lib/catalog";
@@ -120,10 +121,12 @@ export function SearchOverlay() {
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
                     {p.thumbnail && (
-                      <img
+                      <Image
                         src={p.thumbnail}
                         alt={p.name}
-                        referrerPolicy="no-referrer"
+                        width={42}
+                        height={52}
+                        quality={65}
                         style={{ width: 42, height: 52, objectFit: "cover", flexShrink: 0 }}
                       />
                     )}

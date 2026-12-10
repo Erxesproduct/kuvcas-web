@@ -29,9 +29,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "KUVCAS — NOT MADE TO BLEND IN | Underground Luxury Streetwear Mongolia",
+  title: "KUVCAS — Бусдаас өөр бай | Streetwear & Dark Luxury Mongolia",
   description:
-    "KUVCAS — FOR DAILY WEAR. BUILT WITH CARE. Dark streetwear hoodies, graphic tees, cargo pants, puffer outerwear, and silver accessories in Ulaanbaatar (Peace Mall & Tara Center).",
+    "KUVCAS — Өдөр тутмын тав тух, өвөрмөц хэв маяг. Малгайтай цамц, футболка, карго өмд, гадуур хувцас, мөнгөлөг гоёл чимэглэл. Peace Mall 6F & Tara Center 2F.",
 };
 
 export default function RootLayout({
@@ -44,6 +44,10 @@ export default function RootLayout({
       lang="mn"
       className={`${manrope.variable} ${oswald.variable} ${spaceGrotesk.variable}`}
     >
+      <head>
+        <link rel="preconnect" href="https://cdn.zochil.shop" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://cdn.zochil.shop" />
+      </head>
       <body>
         <StoreProvider>
           <Header />

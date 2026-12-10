@@ -1,13 +1,22 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { Heart, ShoppingBag } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { formatMnt, getEffectivePricing } from "@/lib/catalog";
 import { useStore } from "@/lib/store-context";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({
+  product,
+  priority = false,
+}: {
+  product: Product;
+  priority?: boolean;
+}) {
   const { addToCart, toggleWishlist, isWishlisted } = useStore();
+  const [hovered, setHovered] = useState(false);
   const pricing = getEffectivePricing(product);
   const wishlisted = isWishlisted(product.id);
   const defaultVariant =
@@ -16,28 +25,38 @@ export function ProductCard({ product }: { product: Product }) {
   const compactSizes = product.sizes.map((s) => s.split(" ")[0]).slice(0, 4);
 
   return (
-    <article className="product-card">
+    <article
+      className="product-card"
+      onMouseEnter={() => {
+        if (!hovered && product.hoverImage) setHovered(true);
+      }}
+    >
       <div className="product-card-media">
         <Link
           href={`/products/${product.id}`}
-          style={{ display: "block", width: "100%", height: "100%" }}
+          style={{ display: "block", position: "relative", width: "100%", height: "100%" }}
         >
           {product.thumbnail && (
-            <img
+            <Image
               src={product.thumbnail}
               alt={product.name}
-              loading="lazy"
-              referrerPolicy="no-referrer"
+              fill
+              sizes="(max-width: 680px) 50vw, (max-width: 1120px) 33vw, 25vw"
+              quality={75}
+              priority={priority}
               className="img-primary"
+              style={{ objectFit: "cover" }}
             />
           )}
-          {product.hoverImage && (
-            <img
+          {hovered && product.hoverImage && (
+            <Image
               src={product.hoverImage}
-              alt={`${product.name} alternate view`}
-              loading="lazy"
-              referrerPolicy="no-referrer"
+              alt={`${product.name} нэмэлт зураг`}
+              fill
+              sizes="(max-width: 680px) 50vw, (max-width: 1120px) 33vw, 25vw"
+              quality={72}
               className="img-hover"
+              style={{ objectFit: "cover" }}
             />
           )}
         </Link>
@@ -48,6 +67,7 @@ export function ProductCard({ product }: { product: Product }) {
             position: "absolute",
             top: 10,
             left: 10,
+            zIndex: 2,
             display: "flex",
             flexWrap: "wrap",
             gap: 5,
@@ -61,7 +81,7 @@ export function ProductCard({ product }: { product: Product }) {
                 color: "#FFFFFF",
                 fontSize: 10,
                 fontWeight: 600,
-                letterSpacing: "0.1em",
+                letterSpacing: "0.08em",
                 padding: "3px 7px",
               }}
             >
@@ -76,9 +96,8 @@ export function ProductCard({ product }: { product: Product }) {
                 color: "var(--silver)",
                 fontSize: 9.5,
                 fontWeight: 600,
-                letterSpacing: "0.12em",
+                letterSpacing: "0.1em",
                 padding: "3px 7px",
-                textTransform: "uppercase",
               }}
             >
               SOLD OUT
@@ -95,6 +114,7 @@ export function ProductCard({ product }: { product: Product }) {
             position: "absolute",
             top: 10,
             right: 10,
+            zIndex: 2,
             width: 32,
             height: 32,
             background: wishlisted ? "var(--crimson)" : "rgba(8, 8, 8, 0.72)",
@@ -114,7 +134,7 @@ export function ProductCard({ product }: { product: Product }) {
           style={{
             fontSize: 13,
             fontWeight: 600,
-            letterSpacing: "0.04em",
+            letterSpacing: "0.03em",
             textTransform: "uppercase",
             lineHeight: 1.38,
             color: "var(--text)",
@@ -128,7 +148,7 @@ export function ProductCard({ product }: { product: Product }) {
           {product.name}
         </Link>
 
-        {/* Available sizes & color indicator */}
+        {/* Available sizes */}
         <div
           style={{
             display: "flex",
@@ -155,8 +175,8 @@ export function ProductCard({ product }: { product: Product }) {
               </span>
             ))
           ) : (
-            <span style={{ fontSize: 10.5, color: "var(--text-muted)" }}>
-              {product.garmentType.toUpperCase()}
+            <span style={{ fontSize: 10.5, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+              {product.garmentType}
             </span>
           )}
         </div>
@@ -186,7 +206,7 @@ export function ProductCard({ product }: { product: Product }) {
             onClick={() => addToCart(product, 1, defaultVariant)}
             className="product-card-add"
           >
-            <ShoppingBag size={12} /> Сагс
+            <ShoppingBag size={12} /> ADD
           </button>
         </div>
       </div>

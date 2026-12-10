@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -59,12 +60,12 @@ export function Header() {
     GARMENT_CATEGORIES.find((c) => c.slug === activeSlug) || GARMENT_CATEGORIES[0];
 
   const marqueeText =
-    "KUVCAS — NOT MADE TO BLEND IN — FOR DAILY WEAR. BUILT WITH CARE. — PEACE MALL 6F · TARA CENTER 2F";
+    "KUVCAS — NOT MADE TO BLEND IN — FOR DAILY WEAR. BUILT WITH CARE — PEACE MALL 6F · TARA CENTER 2F";
 
   return (
     <>
       {/* TOP THIN MARQUEE STRIP */}
-      <div className="top-marquee" aria-label="Brand statement">
+      <div className="top-marquee" aria-label="Брэндийн уриа">
         <div className="top-marquee-track">
           <span>{marqueeText}</span>
           <span>{marqueeText}</span>
@@ -90,9 +91,12 @@ export function Header() {
             <Link href="/" className="brand-wordmark-wrap" onClick={() => setMegaOpen(false)}>
               {catalog.shop.logo && (
                 <span className="brand-emblem">
-                  <img
+                  <Image
                     src={catalog.shop.logo}
                     alt="KUVCAS"
+                    width={34}
+                    height={34}
+                    priority
                     style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />
                 </span>
@@ -101,14 +105,14 @@ export function Header() {
             </Link>
           </div>
 
-          {/* CENTER: Manrope Medium 500 Primary Navigation */}
+          {/* CENTER: Manrope Medium 500 Mongolian Primary Navigation */}
           <nav className="desktop-nav" aria-label="Үндсэн цэс">
             <Link
               href="/products?sort=newest"
               onClick={() => setMegaOpen(false)}
               className={`nav-link ${pathname === "/products" ? "active" : ""}`}
             >
-              NEW DROP
+              ШИНЭ ЗАГВАР
             </Link>
             <button
               type="button"
@@ -116,21 +120,21 @@ export function Header() {
               aria-expanded={megaOpen}
               onClick={() => setMegaOpen((o) => !o)}
             >
-              CLOTHING <ChevronDown size={13} />
+              ХУВЦАС <ChevronDown size={13} />
             </button>
             <Link
               href="/products?type=beanies"
               onClick={() => setMegaOpen(false)}
               className="nav-link"
             >
-              HEADWEAR
+              МАЛГАЙ
             </Link>
             <Link
               href="/products?type=accessories"
               onClick={() => setMegaOpen(false)}
               className="nav-link"
             >
-              ACCESSORIES
+              ГОЁЛ ЧИМЭГЛЭЛ
             </Link>
             <button
               type="button"
@@ -140,14 +144,14 @@ export function Header() {
                 setMegaOpen((o) => !o);
               }}
             >
-              COLLECTIONS
+              КОЛЛЕКЦ
             </button>
             <Link
               href="/about"
               onClick={() => setMegaOpen(false)}
               className={`nav-link ${pathname === "/about" ? "active" : ""}`}
             >
-              ABOUT
+              БИДНИЙ ТУХАЙ
             </Link>
           </nav>
 
@@ -198,24 +202,24 @@ export function Header() {
         </div>
       </header>
 
-      {/* FULLSCREEN DARK MEGA MENU — Manrope 600 (30-42px) / 500 (16-19px) / 400 (11-13px) */}
+      {/* FULLSCREEN DARK MEGA MENU — Manrope 600 / 500 / 400 */}
       {megaOpen && (
-        <div className="fullscreen-mega" role="dialog" aria-label="KUVCAS Categories">
+        <div className="fullscreen-mega" role="dialog" aria-label="KUVCAS Ангилал">
           <div
             className="container"
             style={{
               paddingTop: 32,
               paddingBottom: 48,
               display: "grid",
-              gridTemplateColumns: "minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 0.95fr)",
+              gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 0.85fr) minmax(0, 0.95fr)",
               gap: 40,
               alignItems: "start",
             }}
           >
-            {/* LEFT: 01 — 08 Large Manrope SemiBold Category Labels */}
+            {/* LEFT: 01 — 08 Large Manrope SemiBold Mongolian Categories */}
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-                <span className="eyebrow">CATALOG INDEX / 01–08</span>
+                <span className="eyebrow">АНГИЛАЛ / 01–08</span>
                 <button
                   type="button"
                   onClick={() => setMegaOpen(false)}
@@ -226,13 +230,13 @@ export function Header() {
                     padding: "5px 12px",
                     fontSize: 11,
                     fontWeight: 500,
-                    letterSpacing: "0.14em",
+                    letterSpacing: "0.12em",
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 6,
                   }}
                 >
-                  ESC <X size={13} />
+                  ХААХ <X size={13} />
                 </button>
               </div>
 
@@ -268,14 +272,14 @@ export function Header() {
               </div>
             </div>
 
-            {/* CENTER: Secondary Links (Manrope Medium 16–19px) + Campaign Links */}
+            {/* CENTER: Secondary Links (Manrope Medium 16–19px) + Signature Lines */}
             <div style={{ paddingTop: 28, display: "grid", gap: 28 }}>
               <div>
                 <div
                   style={{
                     fontSize: 11.5,
                     fontWeight: 400,
-                    letterSpacing: "0.16em",
+                    letterSpacing: "0.14em",
                     color: "var(--text-muted)",
                     textTransform: "uppercase",
                     marginBottom: 14,
@@ -289,7 +293,7 @@ export function Header() {
                     onClick={() => setMegaOpen(false)}
                     style={{ fontSize: 18, fontWeight: 500, color: "var(--text)" }}
                   >
-                    Бүх {activeCategory.mnLabel} ({getGarmentCount(activeCategory.slug)})
+                    Бүгдийг үзэх ({getGarmentCount(activeCategory.slug)})
                   </Link>
                   {activeCategory.subcategories.map((sub) => (
                     <Link
@@ -306,7 +310,7 @@ export function Header() {
                     onClick={() => setMegaOpen(false)}
                     style={{ fontSize: 16.5, fontWeight: 500, color: "var(--silver)" }}
                   >
-                    Women&apos;s Collection ({getGarmentCount("womens")})
+                    Эмэгтэй коллекц ({getGarmentCount("womens")})
                   </Link>
                 </div>
               </div>
@@ -316,13 +320,13 @@ export function Header() {
                   style={{
                     fontSize: 11.5,
                     fontWeight: 400,
-                    letterSpacing: "0.16em",
+                    letterSpacing: "0.14em",
                     color: "var(--text-muted)",
                     textTransform: "uppercase",
                     marginBottom: 12,
                   }}
                 >
-                  SIGNATURE LINES
+                  ОНЦЛОХ ЦУГЛУУЛГА
                 </div>
                 <div style={{ display: "grid", gap: 9 }}>
                   {campaigns.map((camp) => (
@@ -363,17 +367,13 @@ export function Header() {
                 padding: 24,
               }}
             >
-              <img
+              <Image
                 src={activeCategory.editorialImage}
                 alt={activeCategory.label}
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  opacity: 0.72,
-                }}
+                fill
+                sizes="380px"
+                quality={75}
+                style={{ objectFit: "cover", opacity: 0.72 }}
               />
               <div
                 style={{
@@ -393,7 +393,7 @@ export function Header() {
                     fontSize: 13,
                     fontWeight: 400,
                     color: "rgba(241,240,237,0.84)",
-                    lineHeight: 1.5,
+                    lineHeight: 1.55,
                   }}
                 >
                   {activeCategory.phrase}
@@ -445,14 +445,14 @@ export function Header() {
                 onClick={() => setMobileOpen(false)}
                 style={{
                   padding: "14px 0",
-                  fontSize: 16,
+                  fontSize: 15.5,
                   fontWeight: 600,
-                  letterSpacing: "0.08em",
+                  letterSpacing: "0.06em",
                   color: "#D4424F",
                   borderBottom: "1px solid var(--chrome-line)",
                 }}
               >
-                NEW DROP / ALL ({catalog.products.length})
+                ШИНЭ ЗАГВАР / БҮГД ({catalog.products.length})
               </Link>
               {GARMENT_CATEGORIES.map((cat) => (
                 <Link
@@ -466,7 +466,7 @@ export function Header() {
                     padding: "13px 0",
                     fontSize: 15,
                     fontWeight: 500,
-                    letterSpacing: "0.06em",
+                    letterSpacing: "0.04em",
                     borderBottom: "1px solid var(--chrome-line)",
                   }}
                 >
@@ -491,7 +491,7 @@ export function Header() {
                   borderBottom: "1px solid var(--chrome-line)",
                 }}
               >
-                WOMEN&apos;S COLLECTION
+                ЭМЭГТЭЙ КОЛЛЕКЦ
               </Link>
               <Link
                 href="/about"
@@ -504,7 +504,7 @@ export function Header() {
                   borderBottom: "1px solid var(--chrome-line)",
                 }}
               >
-                ABOUT & STORES
+                БИДНИЙ ТУХАЙ БА САЛБАРУУД
               </Link>
               <Link
                 href="/delivery"
@@ -516,7 +516,7 @@ export function Header() {
                   color: "var(--silver)",
                 }}
               >
-                DELIVERY & 72H EXCHANGE
+                ХҮРГЭЛТ БА 72 ЦАГИЙН СОЛИЛЦОО
               </Link>
             </div>
           </aside>

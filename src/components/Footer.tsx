@@ -81,7 +81,7 @@ export function Footer() {
         {/* Structured Manrope Navigation Columns */}
         <div className="footer-grid">
           <div>
-            <div className="footer-col-title">KUVCAS LABEL</div>
+            <div className="footer-col-title">KUVCAS БРЭНД</div>
             <p
               style={{
                 margin: "0 0 16px",
@@ -92,7 +92,7 @@ export function Footer() {
                 maxWidth: 320,
               }}
             >
-              Modern everyday streetwear with individuality, comfort, and attitude.{" "}
+              Өөрийнхөөрөө байж, бусдаас ялгарах орчин үеийн streetwear хувцасны Монгол брэнд.{" "}
               {shop.slogan}
             </p>
             <div style={{ display: "grid", gap: 6, fontSize: 13, color: "var(--silver)", fontWeight: 400 }}>
@@ -102,22 +102,22 @@ export function Footer() {
           </div>
 
           <div>
-            <div className="footer-col-title">SHOP</div>
+            <div className="footer-col-title">ДЭЛГҮҮР</div>
             <ul className="footer-links">
-              <li><Link href="/products?sort=newest">New Drop</Link></li>
-              <li><Link href="/products?type=hoodies">Hoodies</Link></li>
-              <li><Link href="/products?type=t-shirts">T-Shirts</Link></li>
-              <li><Link href="/products?type=jackets">Jackets</Link></li>
-              <li><Link href="/products?type=pants">Pants &amp; Cargo</Link></li>
-              <li><Link href="/products?type=beanies">Beanies</Link></li>
-              <li><Link href="/products?type=accessories">Accessories</Link></li>
+              <li><Link href="/products?sort=newest">Шинэ загвар</Link></li>
+              <li><Link href="/products?type=hoodies">Малгайтай цамц</Link></li>
+              <li><Link href="/products?type=t-shirts">Футболк</Link></li>
+              <li><Link href="/products?type=jackets">Гадуур хувцас</Link></li>
+              <li><Link href="/products?type=pants">Өмд &amp; Карго</Link></li>
+              <li><Link href="/products?type=beanies">Малгай</Link></li>
+              <li><Link href="/products?type=accessories">Гоёл чимэглэл</Link></li>
             </ul>
           </div>
 
           <div>
-            <div className="footer-col-title">CLIENT CARE</div>
+            <div className="footer-col-title">ТУСЛАМЖ &amp; МЭДЭЭЛЭЛ</div>
             <ul className="footer-links">
-              <li><Link href="/about">About KUVCAS</Link></li>
+              <li><Link href="/about">Бидний тухай</Link></li>
               <li><Link href="/delivery">Хүргэлт (24–48 цаг · 9,000₮)</Link></li>
               <li><Link href="/delivery#exchange">72 цагийн хэмжээ солилцоо</Link></li>
               <li><Link href="/orders">Миний захиалга</Link></li>
@@ -131,16 +131,16 @@ export function Footer() {
           </div>
 
           <div>
-            <div className="footer-col-title">FLAGSHIP STORES</div>
+            <div className="footer-col-title">САЛБАР ДЭЛГҮҮРҮҮД</div>
             <div style={{ display: "grid", gap: 14, fontSize: 13, fontWeight: 400, color: "var(--silver)" }}>
               <div>
-                <div style={{ color: "var(--text)", fontWeight: 600 }}>PEACE MALL — 6F, 607</div>
+                <div style={{ color: "var(--text)", fontWeight: 600 }}>PEACE MALL — 6 давхар, 607</div>
                 <div style={{ color: "var(--text-muted)", marginTop: 2 }}>
                   Чингэлтэй дүүрэг, 3-р хороо · 12:00 – 20:00
                 </div>
               </div>
               <div>
-                <div style={{ color: "var(--text)", fontWeight: 600 }}>TARA CENTER — 2F, B-235</div>
+                <div style={{ color: "var(--text)", fontWeight: 600 }}>TARA CENTER — 2 давхар, B-235</div>
                 <div style={{ color: "var(--text-muted)", marginTop: 2 }}>
                   Хан-Уул дүүрэг, 15-р хороо · 12:00 – 20:00
                 </div>
@@ -165,8 +165,8 @@ export function Footer() {
             color: "var(--text-muted)",
           }}
         >
-          <div>© {new Date().getFullYear()} KUVCAS. ALL RIGHTS RESERVED.</div>
-          <div>ULAANBAATAR, MONGOLIA · {shop.slogan}</div>
+          <div>© {new Date().getFullYear()} KUVCAS. Бүх эрх хуулиар хамгаалагдсан.</div>
+          <div>Улаанбаатар хот · {shop.slogan}</div>
         </div>
       </div>
     </footer>

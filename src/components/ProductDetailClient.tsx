@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Heart, Minus, Plus, Ruler, ShieldCheck, ShoppingBag, Truck, X, ZoomIn } from "lucide-react";
 import type { Product, ProductVariant } from "@/lib/types";
@@ -45,13 +46,14 @@ export function ProductDetailClient({ product }: { product: Product }) {
             }}
           >
             {selectedImage && (
-              <img
+              <Image
                 src={selectedImage}
                 alt={product.name}
-                referrerPolicy="no-referrer"
+                fill
+                priority
+                sizes="(max-width: 860px) 100vw, 52vw"
+                quality={82}
                 style={{
-                  width: "100%",
-                  height: "100%",
                   objectFit: "cover",
                   transform: zoomed ? "scale(1.6)" : "scale(1)",
                   transition: "transform 0.35s ease",
@@ -100,10 +102,12 @@ export function ProductDetailClient({ product }: { product: Product }) {
                     flexShrink: 0,
                   }}
                 >
-                  <img
+                  <Image
                     src={img}
                     alt={`${product.name} ${i + 1}`}
-                    referrerPolicy="no-referrer"
+                    width={76}
+                    height={98}
+                    quality={65}
                     style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />
                 </button>
@@ -333,14 +337,13 @@ export function ProductDetailClient({ product }: { product: Product }) {
           padding: "32px clamp(20px, 4vw, 48px)",
         }}
       >
-        <img
+        <Image
           src="/images/hero-campaign.jpg"
           alt="KUVCAS dark streetwear campaign"
+          fill
+          sizes="100vw"
+          quality={72}
           style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
             objectFit: "cover",
             opacity: 0.42,
           }}

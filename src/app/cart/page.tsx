@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { catalog, formatMnt } from "@/lib/catalog";
@@ -64,14 +65,16 @@ export default function CartPage() {
             >
               <div
                 className="cart-item-thumb"
-                style={{ width: 88, height: 112, background: "#121214", overflow: "hidden", border: "1px solid var(--chrome-line)" }}
+                style={{ position: "relative", width: 88, height: 112, background: "#121214", overflow: "hidden", border: "1px solid var(--chrome-line)" }}
               >
                 {item.image && (
-                  <img
+                  <Image
                     src={item.image}
                     alt={item.name}
-                    referrerPolicy="no-referrer"
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    fill
+                    sizes="88px"
+                    quality={72}
+                    style={{ objectFit: "cover" }}
                   />
                 )}
               </div>
