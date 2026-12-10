@@ -162,6 +162,7 @@ export default function HomePage() {
           <div className="editorial-drop-grid" style={{ marginBottom: 20 }}>
             <Link
               href={`/products/${featuredLead.id}`}
+              className="editorial-drop-card"
               style={{
                 position: "relative",
                 aspectRatio: "4 / 5",
@@ -171,7 +172,6 @@ export default function HomePage() {
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "flex-end",
-                padding: 22,
               }}
             >
               {featuredLead.thumbnail && (
@@ -193,7 +193,7 @@ export default function HomePage() {
               />
               <div style={{ position: "relative", zIndex: 1 }}>
                 <span className="eyebrow">DROP 001 / KEY PIECE</span>
-                <h3 style={{ margin: "6px 0 4px", fontSize: 18, fontWeight: 600, textTransform: "uppercase" }}>
+                <h3 className="editorial-drop-title">
                   {featuredLead.name}
                 </h3>
                 <strong style={{ fontSize: 16, color: "var(--silver-bright)" }}>
@@ -204,6 +204,7 @@ export default function HomePage() {
 
             <Link
               href={`/products/${featuredSecondary.id}`}
+              className="editorial-drop-card"
               style={{
                 position: "relative",
                 aspectRatio: "4 / 5",
@@ -213,7 +214,6 @@ export default function HomePage() {
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "flex-end",
-                padding: 22,
               }}
             >
               {featuredSecondary.thumbnail && (
@@ -235,7 +235,7 @@ export default function HomePage() {
               />
               <div style={{ position: "relative", zIndex: 1 }}>
                 <span className="eyebrow">PREMIUM HEAVYWEIGHT</span>
-                <h3 style={{ margin: "6px 0 4px", fontSize: 17, fontWeight: 600, textTransform: "uppercase" }}>
+                <h3 className="editorial-drop-title">
                   {featuredSecondary.name}
                 </h3>
                 <strong style={{ fontSize: 15.5, color: "var(--silver-bright)" }}>
@@ -245,11 +245,11 @@ export default function HomePage() {
             </Link>
 
             <div
+              className="editorial-manifesto-card"
               style={{
                 background:
                   "radial-gradient(circle at 85% 18%, rgba(142, 16, 28, 0.25), transparent 54%), linear-gradient(160deg, #151518 0%, #0A0A0C 100%)",
                 border: "1px solid var(--chrome-line-strong)",
-                padding: 28,
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
