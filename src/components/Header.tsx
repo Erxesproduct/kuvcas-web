@@ -373,7 +373,16 @@ export function Header() {
                 fill
                 sizes="380px"
                 quality={75}
-                style={{ objectFit: "cover", opacity: 0.72 }}
+                style={{
+                  objectFit: "cover",
+                  objectPosition:
+                    activeCategory.editorialImage.includes("hero-campaign")
+                      ? "90% 50%"
+                      : activeCategory.editorialImage.includes("hero-kuvcas")
+                        ? "68% 20%"
+                        : "center",
+                  opacity: 0.72,
+                }}
               />
               <div
                 style={{

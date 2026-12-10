@@ -572,7 +572,7 @@ export default function HomePage() {
                 fill
                 sizes="(max-width: 860px) 50vw, 24vw"
                 quality={75}
-                style={{ objectFit: "cover" }}
+                style={{ objectFit: "cover", objectPosition: "92% 50%" }}
               />
             </div>
           </div>
