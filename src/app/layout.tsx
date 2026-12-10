@@ -44,10 +44,6 @@ export default function RootLayout({
       lang="mn"
       className={`${manrope.variable} ${oswald.variable} ${spaceGrotesk.variable}`}
     >
-      <head>
-        <link rel="preconnect" href="https://cdn.zochil.shop" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://cdn.zochil.shop" />
-      </head>
       <body>
         <StoreProvider>
           <Header />
