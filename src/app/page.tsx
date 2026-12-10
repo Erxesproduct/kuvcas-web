@@ -25,7 +25,7 @@ export default function HomePage() {
       label: "ЭМЭГТЭЙ КОЛЛЕКЦ",
       mnLabel: "Women's Collection",
       phrase: "REFINED DARK STREET SILHOUETTES.",
-      editorialImage: "/images/hero-campaign.jpg",
+      editorialImage: "/images/hero-campaign.webp",
       subcategories: [],
     },
   ];
@@ -39,10 +39,11 @@ export default function HomePage() {
       {/* HERO — GRAND DESKTOP CINEMATIC DARK CAMPAIGN */}
       <section className="kuvcas-hero">
         <Image
-          src="/images/hero-kuvcas.jpg"
+          src="/images/hero-kuvcas.webp"
           alt="KUVCAS Dark Silver Streetwear Campaign"
           fill
           priority
+          fetchPriority="high"
           quality={85}
           sizes="100vw"
           className="kuvcas-hero-img"
@@ -556,7 +557,7 @@ export default function HomePage() {
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
             <div style={{ position: "relative", aspectRatio: "3 / 4", overflow: "hidden", border: "1px solid var(--chrome-line)" }}>
               <Image
-                src="/images/editorial-dark.jpg"
+                src="/images/editorial-dark.webp"
                 alt="KUVCAS Editorial Lookbook"
                 fill
                 sizes="(max-width: 860px) 50vw, 24vw"
@@ -566,7 +567,7 @@ export default function HomePage() {
             </div>
             <div style={{ position: "relative", aspectRatio: "3 / 4", overflow: "hidden", border: "1px solid var(--chrome-line)" }}>
               <Image
-                src="/images/hero-campaign.jpg"
+                src="/images/hero-campaign.webp"
                 alt="KUVCAS Streetwear Campaign"
                 fill
                 sizes="(max-width: 860px) 50vw, 24vw"

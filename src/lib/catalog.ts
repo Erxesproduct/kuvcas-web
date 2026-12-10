@@ -20,7 +20,7 @@ export const GARMENT_CATEGORIES: GarmentCategoryMeta[] = [
     label: "МАЛГАЙТАЙ ЦАМЦ",
     mnLabel: "Hoodies",
     phrase: "Heavyweight structured silhouettes built for cold nights and dark street expression.",
-    editorialImage: "/images/hero-kuvcas.jpg",
+    editorialImage: "/images/hero-kuvcas.webp",
     subcategories: ["Zip Hoodie", "Fleece Lined", "Unlined Hoodie", "Reflective"],
   },
   {
@@ -29,7 +29,7 @@ export const GARMENT_CATEGORIES: GarmentCategoryMeta[] = [
     label: "ФУТБОЛК",
     mnLabel: "T-Shirts",
     phrase: "Bold underground graphic prints on high-density cotton with relaxed drape.",
-    editorialImage: "/images/hero-campaign.jpg",
+    editorialImage: "/images/hero-campaign.webp",
     subcategories: ["Graphic Tee", "Heavy Cotton", "Unisex Oversized"],
   },
   {
@@ -38,7 +38,7 @@ export const GARMENT_CATEGORIES: GarmentCategoryMeta[] = [
     label: "ЦАМЦ & СҮЛЖМЭЛ",
     mnLabel: "Sweatshirts",
     phrase: "Textured waffle knits and architectural layering staples in deep shadow tones.",
-    editorialImage: "/images/editorial-dark.jpg",
+    editorialImage: "/images/editorial-dark.webp",
     subcategories: ["Waffle Knit", "Crewneck", "Polo Sweatshirt"],
   },
   {
@@ -47,7 +47,7 @@ export const GARMENT_CATEGORIES: GarmentCategoryMeta[] = [
     label: "ГАДУУР ХУВЦАС",
     mnLabel: "Jackets",
     phrase: "Reflective detailing and sharp winter silhouettes engineered for Ulaanbaatar streets.",
-    editorialImage: "/images/editorial-dark.jpg",
+    editorialImage: "/images/editorial-dark.webp",
     subcategories: ["Puffer Jacket", "Reflective Shell", "Bomber & Vest"],
   },
   {
@@ -56,7 +56,7 @@ export const GARMENT_CATEGORIES: GarmentCategoryMeta[] = [
     label: "ӨМД & КАРГО",
     mnLabel: "Pants & Cargo",
     phrase: "Wide-leg utility cargos and grounded everyday streetwear trousers.",
-    editorialImage: "/images/hero-campaign.jpg",
+    editorialImage: "/images/hero-campaign.webp",
     subcategories: ["Wide Cargo", "Fleece Pants", "Relaxed Trousers"],
   },
   {
@@ -65,7 +65,7 @@ export const GARMENT_CATEGORIES: GarmentCategoryMeta[] = [
     label: "ШОРТ",
     mnLabel: "Shorts",
     phrase: "Relaxed-cut dark streetwear shorts designed for warm-season movement.",
-    editorialImage: "/images/hero-campaign.jpg",
+    editorialImage: "/images/hero-campaign.webp",
     subcategories: ["Streetwear Shorts", "Unisex Everyday"],
   },
   {
@@ -74,7 +74,7 @@ export const GARMENT_CATEGORIES: GarmentCategoryMeta[] = [
     label: "МАЛГАЙ",
     mnLabel: "Beanies",
     phrase: "Sculpted thorn knitwear and heavyweight wool headwear.",
-    editorialImage: "/images/hero-kuvcas.jpg",
+    editorialImage: "/images/hero-kuvcas.webp",
     subcategories: ["Thorn Beanie", "Wool Knit", "Winter Cap"],
   },
   {
@@ -83,7 +83,7 @@ export const GARMENT_CATEGORIES: GarmentCategoryMeta[] = [
     label: "ГОЁЛ & ДАГАЛДАХ",
     mnLabel: "Accessories",
     phrase: "Dark silver hardware and Mongolian heritage emblems cast in chrome finishes.",
-    editorialImage: "/images/editorial-dark.jpg",
+    editorialImage: "/images/editorial-dark.webp",
     subcategories: ["Silver Necklace", "Heritage Emblem", "Chrome Objects"],
   },
 ];

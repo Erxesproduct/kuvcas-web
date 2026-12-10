@@ -57,7 +57,7 @@ export default function AboutPage() {
 
         <div style={{ position: "relative", aspectRatio: "4 / 5", overflow: "hidden", border: "1px solid var(--chrome-line-strong)" }}>
           <Image
-            src="/images/editorial-dark.jpg"
+            src="/images/editorial-dark.webp"
             alt="KUVCAS Editorial"
             fill
             sizes="(max-width: 860px) 100vw, 45vw"

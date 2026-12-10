@@ -338,7 +338,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
         }}
       >
         <Image
-          src="/images/hero-campaign.jpg"
+          src="/images/hero-campaign.webp"
           alt="KUVCAS dark streetwear campaign"
           fill
           sizes="100vw"
